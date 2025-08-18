@@ -1,26 +1,48 @@
-# Predictive Sales Forecasting
+# 📊 Predictive Sales Forecasting – Electronics (36 Months)
 
-## 📌 Overview
-This project forecasts future sales for an electronics company using statistical and machine learning models.  
-The goal was to predict the next 6 months of sales with confidence intervals and provide insights for inventory planning.
+## 📌 Project Overview
+This project demonstrates time series forecasting for a fictional electronics retailer using 36 months of sales data. We built and validated an ARIMA model to forecast the next 6 months of sales, enabling data-driven planning for procurement, staffing, and inventory management.
+
+## 🎯 Learning Objectives
+- Perform time series analysis (trend, seasonality, stationarity).
+- Apply ARIMA modeling with differencing and parameter tuning.
+- Validate model accuracy using RMSE and MAPE.
+- Translate statistical results into actionable business insights.
+
+## 🗂️ Dataset
+- **File:** `electronics_monthly_sales_36m.csv`  
+- **Columns:**  
+  - `Month` (datetime)  
+  - `Sales` (float, monthly sales)
+
+## 🔬 Methodology
+1. **Exploratory Analysis**  
+   - Visualized sales trends over 36 months.  
+   - Applied seasonal decomposition (trend, seasonal, residual).  
+
+2. **Stationarity Testing**  
+   - Augmented Dickey-Fuller (ADF) test → p-value = 0.9976 → non-stationary.  
+   - Differencing applied to achieve stationarity.  
+
+3. **Modeling & Validation**  
+   - Chosen model: **ARIMA(1,1,1)**.  
+   - Train: first 30 months, Test: last 6 months.  
+   - Evaluation: RMSE = **2657**, MAPE = **8.06%**.  
+
+4. **Forecasting**  
+   - Refitted on full dataset (36 months).  
+   - Forecasted 6 months ahead with **95% confidence intervals**.  
+
+## 📈 Results & Business Implications
+- **Peak demand**: seasonal uplift at year-end.  
+- **Recommendations**:  
+  - Align procurement with forecasted peaks, especially for high-margin items.  
+  - Run promotional campaigns in off-peak months to smooth demand.  
+  - Use forecast range for **scenario planning and safety stock policies**.  
 
 ## 🛠️ Tools & Technologies
-- Python (Pandas, Statsmodels, XGBoost, Matplotlib)
-- Google Colab
-- GitHub
+- Python (Pandas, Statsmodels, Matplotlib, Seaborn)  
+- Jupyter/Google Colab  
+- Time Series Analysis & ARIMA modeling  
 
-## 🔎 Methodology
-1. **Data Preparation**: handled outliers, decomposed trend & seasonality, checked stationarity (ADF test).
-2. **Modeling**: ARIMA(p,d,q) model tuned, compared with XGBoost regressor.
-3. **Forecasting**: predicted 6 months ahead with 95% CI.
-4. **Validation**: RMSE = 423.8, MAPE = 8.2%.
-
-## 📊 Results
-- Both ARIMA and XGBoost produced reliable forecasts.
-- Clear seasonal patterns were captured.
-- Recommendations: adjust inventory for seasonal peaks, prepare promotions in low-demand months.
-
-## 📂 Deliverables
-- [Notebook with Code](Predictive_Sales_Forecasting (1).ipynb
-- [Report PDF](Predictive_Sales_Forecasting_Report.docx)
-- [Presentation Slides](Predictive_Sales_Forecasting_Slides.pptx)
+## 📂 Project Structure
