@@ -21,7 +21,6 @@ The goal was to predict the next 6 months of sales with confidence intervals and
 - Recommendations: adjust inventory for seasonal peaks, prepare promotions in low-demand months.
 
 ## 📂 Deliverables
-- [Notebook with Code](notebooks/sales_forecasting.ipynb)
-- [Report PDF](report/Sales_Forecasting_Report.pdf)
-- [Presentation Slides](presentation/Sales_Forecasting_Presentation.pdf)
-- [Forecast Visualizations](visuals/)
+- [Notebook with Code](Predictive_Sales_Forecasting (1).ipynb)
+- [Report PDF](Predictive_Sales_Forecasting_Report.docx)
+- [Presentation Slides](Predictive_Sales_Forecasting_Slides.pptx)
