@@ -1,48 +1,61 @@
-# 📊 Predictive Sales Forecasting – Electronics (36 Months)
+# Predictive Sales Forecasting
 
-## 📌 Project Overview
-This project demonstrates time series forecasting for a fictional electronics retailer using 36 months of sales data. We built and validated an ARIMA model to forecast the next 6 months of sales, enabling data-driven planning for procurement, staffing, and inventory management.
+Forecasting six months of sales for a fictional electronics shop from 36 months of history, with an ARIMA model.
 
-## 🎯 Learning Objectives
-- Perform time series analysis (trend, seasonality, stationarity).
-- Apply ARIMA modeling with differencing and parameter tuning.
-- Validate model accuracy using RMSE and MAPE.
-- Translate statistical results into actionable business insights.
+**Main finding:** the model reaches 8.06% MAPE, but so does simply repeating the last known month. A non-seasonal ARIMA adds nothing on this data.
 
-## 🗂️ Dataset
-- **File:** `electronics_monthly_sales_36m.csv`  
-- **Columns:**  
-  - `Month` (datetime)  
-  - `Sales` (float, monthly sales)
+## Results
 
-## 🔬 Methodology
-1. **Exploratory Analysis**  
-   - Visualized sales trends over 36 months.  
-   - Applied seasonal decomposition (trend, seasonal, residual).  
+Trained on the first 30 months and tested on the last 6:
 
-2. **Stationarity Testing**  
-   - Augmented Dickey-Fuller (ADF) test → p-value = 0.9976 → non-stationary.  
-   - Differencing applied to achieve stationarity.  
+| Method | RMSE | MAPE |
+|---|---:|---:|
+| **ARIMA(1,1,1)** | **2,657** | **8.06%** |
+| Repeat the last known month | 2,657 | 8.06% |
+| Same month last year | 5,180 | 15.01% |
+| Average of all training months | 5,608 | 15.61% |
 
-3. **Modeling & Validation**  
-   - Chosen model: **ARIMA(1,1,1)**.  
-   - Train: first 30 months, Test: last 6 months.  
-   - Evaluation: RMSE = **2657**, MAPE = **8.06%**.  
+![Forecast against actual sales](images/forecast-vs-actual.png)
 
-4. **Forecasting**  
-   - Refitted on full dataset (36 months).  
-   - Forecasted 6 months ahead with **95% confidence intervals**.  
+The red line is the reason: the forecast is flat. The ARIMA row comes from the notebook. I added the other three in December 2026 as a check.
 
-## 📈 Results & Business Implications
-- **Peak demand**: seasonal uplift at year-end.  
-- **Recommendations**:  
-  - Align procurement with forecasted peaks, especially for high-margin items.  
-  - Run promotional campaigns in off-peak months to smooth demand.  
-  - Use forecast range for **scenario planning and safety stock policies**.  
+## Tools
 
-## 🛠️ Tools & Technologies
-- Python (Pandas, Statsmodels, Matplotlib, Seaborn)  
-- Jupyter/Google Colab  
-- Time Series Analysis & ARIMA modeling  
+| Tool | What I used it for |
+|---|---|
+| Python, pandas | Loading the data and handling dates |
+| statsmodels | Stationarity test, seasonal decomposition, ARIMA |
+| scikit-learn | RMSE and MAPE |
+| Matplotlib, Seaborn | Charts |
+| Google Colab | Running the notebook |
 
-## 📂 Project Structure
+## How I built it
+
+1. **Looked at the series.** Sales rise over the three years, with a yearly pattern.
+2. **Tested for stationarity.** The Dickey-Fuller test gave p = 0.998, so the series is not stationary. After one difference, p = 0.001.
+3. **Split it into trend, season and noise.**
+4. **Fitted ARIMA(1,1,1).** The middle 1 is that difference.
+5. **Tested on the last six months.**
+6. **Refitted on all 36 months** to forecast January to June 2025.
+
+![Trend, seasonal and residual parts](images/decomposition.png)
+
+## Problems found and how I solved them
+
+| Problem | How it showed up | Solution |
+|---|---|---|
+| The forecast came out empty | RMSE failed with "Input contains NaN", and all six forecast values were missing | Wrapping the forecast in a new DataFrame with a different column name dropped the values. I kept it as a Series and gave it the test dates instead |
+| The error hid in later steps | Dropping the empty rows left zero rows to score | Checking shapes and missing values step by step showed where the values were lost |
+| Wrong column names | `set_index("Date")` and `set_index("Month")` failed | The month was already the index |
+| The model ignores the season | The forecast is a flat line at about 32,806 | Not solved yet. The next step is SARIMA with a 12-month season |
+| No baseline in the first version | 8.06% looked good on its own | Compared with simple methods above, which changed the conclusion |
+
+With only 36 months, the test covers one half-year. A real comparison would repeat it over several periods.
+
+## Run it
+
+Open the [notebook](Predictive_Sales_Forecasting%20%281%29.ipynb) in Google Colab and upload `electronics_monthly_sales_36m.csv` when asked. There is also a [report](Predictive_Sales_Forecasting_Report.docx) and a [slide deck](Predictive_Sales_Forecasting_Slides.pptx).
+
+## About this page
+
+This is a 2025 learning project. The README was redrafted in December 2026 with an AI assistant (Claude), which checked it against the files in this repository.
