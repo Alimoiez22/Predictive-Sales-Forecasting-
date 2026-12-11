@@ -1,5 +1,7 @@
 # Predictive Sales Forecasting
 
+**[Project report (PDF)](report/Project_Report.pdf)** · [read it on GitHub](report/Project_Report.md)
+
 Forecasting six months of sales for a fictional electronics shop from 36 months of history, with an ARIMA model.
 
 **Main finding:** the model reaches 8.06% MAPE, but so does simply repeating the last known month. A non-seasonal ARIMA adds nothing on this data.
